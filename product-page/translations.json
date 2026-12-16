@@ -13,7 +13,30 @@
         "客户端支持指定目标 IP、端口与 payload",
         "使用 Tokio 异步运行时；通过 Cargo 从源码运行"
       ],
-      "commandLabel": "安装 Rust 与 Cargo 后克隆源码并启动服务器；另开终端运行客户端"
+      "commandLabel": "安装 Rust 与 Cargo 后克隆源码并启动服务器；另开终端运行客户端",
+      "operations": [
+        {
+          "id": "listen",
+          "title": "启动本机监听",
+          "body": "在源码仓库中打开终端启动服务器，并保持运行。",
+          "code": "cargo run -- server",
+          "note": "文档中的默认地址为 127.0.0.1:8080。请在另一个终端运行客户端。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "send",
+          "title": "发送消息并读取回复",
+          "body": "连接已运行的本机监听器，发送指定消息。",
+          "code": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"",
+          "note": "服务器返回带标识的回显响应。本网站不会打开连接，也不会伪造回复。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "address",
+          "title": "选择监听地址",
+          "body": "需要非本机连接时，可指定服务器绑定的主机与端口。",
+          "code": "cargo run -- server --host 0.0.0.0 --port 9000",
+          "note": "0.0.0.0 接受所有接口的连接。使用前检查防火墙与网络暴露范围，客户端应连接服务器可访问的 IP 与 9000 端口。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "en": {
       "name": "Echo",
@@ -25,7 +48,30 @@
         "Client accepts target IP, port, and payload",
         "Tokio async runtime; run from source with Cargo"
       ],
-      "commandLabel": "Install Rust and Cargo, clone the source, and start the server; run the client in another terminal"
+      "commandLabel": "Install Rust and Cargo, clone the source, and start the server; run the client in another terminal",
+      "operations": [
+        {
+          "id": "listen",
+          "title": "Start a local listener",
+          "body": "From the source checkout, start the server in a terminal and keep it running.",
+          "code": "cargo run -- server",
+          "note": "The documented default is 127.0.0.1:8080. Use a second terminal for the client. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "send",
+          "title": "Send a payload and read the reply",
+          "body": "Connect a client to the running local listener and send a chosen message.",
+          "code": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"",
+          "note": "The server returns an identified echo response. No connection is opened by this website and no response is fabricated here. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "address",
+          "title": "Choose a different listen address",
+          "body": "Bind the server to a chosen host and port when a local-only listener is not sufficient.",
+          "code": "cargo run -- server --host 0.0.0.0 --port 9000",
+          "note": "0.0.0.0 accepts connections on all interfaces. Check firewall and network exposure before using it; point clients at the server’s reachable IP and port 9000. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "command": "git clone https://github.com/fzf54122/echo-tcp.git\ncd echo-tcp\ncargo run -- server",
     "clientCommand": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"",
