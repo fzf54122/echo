@@ -2,7 +2,7 @@
   "echo-tcp": {
     "slug": "echo-tcp",
     "repo": "echo-tcp",
-    "defaultLanguage": "zh",
+    "defaultLanguage": "en",
     "zh": {
       "name": "Echo",
       "kind": "TCP 客户端与服务器示例",
