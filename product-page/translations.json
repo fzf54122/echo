@@ -6,20 +6,20 @@
     "zh": {
       "name": "Echo",
       "kind": "TCP 客户端与服务器示例",
-      "summary": "发送一段数据，看见 TCP 往返。",
-      "description": "用 Rust 编写的 TCP 客户端与服务器命令行示例。服务器监听连接并返回带标识的响应，客户端发送 payload 后读取回显。",
+      "summary": "发出一段 TCP 消息，再看看返回了什么。",
+      "description": "Echo 是一个 Rust TCP 客户端与服务器命令行示例，用来观察一次完整的请求与响应：启动监听端，再由客户端发送 payload 并读取回显。",
       "features": [
         "默认监听 127.0.0.1:8080，可指定主机与端口",
         "客户端支持指定目标 IP、端口与 payload",
         "使用 Tokio 异步运行时；通过 Cargo 从源码运行"
       ],
-      "commandLabel": "安装 Rust 与 Cargo 后克隆源码并启动服务器；客户端需另开终端"
+      "commandLabel": "安装 Rust 与 Cargo 后克隆源码并启动服务器；另开终端运行客户端"
     },
     "en": {
       "name": "Echo",
       "kind": "TCP client and server example",
-      "summary": "Send a payload. See the TCP round trip.",
-      "description": "A Rust command-line TCP client/server example. The server listens for connections and returns an identified response; the client sends a payload and reads the echo.",
+      "summary": "Send a message through TCP—and inspect the reply.",
+      "description": "Echo is a small Rust TCP client and server for exploring a complete request-and-response round trip. Start the listener, send a payload from the client, and inspect the echoed reply.",
       "features": [
         "Defaults to 127.0.0.1:8080, with configurable host and port",
         "Client accepts target IP, port, and payload",
