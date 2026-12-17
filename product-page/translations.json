@@ -1,40 +1,40 @@
 {
-  "echo-tcp": {
-    "slug": "echo-tcp",
-    "repo": "echo-tcp",
+  "echo": {
+    "slug": "echo",
+    "repo": "echo",
     "defaultLanguage": "en",
     "zh": {
       "name": "Echo",
       "kind": "TCP 客户端与服务器示例",
       "summary": "发出消息，看见 TCP 往返。",
-      "description": "Echo 是一个 Rust TCP 客户端与服务器命令行示例，用来观察一次完整的请求与响应：启动监听端，再由客户端发送 payload 并读取回显。",
+      "description": "用两个终端走通一次 TCP 请求与响应。启动 Rust 异步服务器，再由客户端发送消息、读取带服务器标识的回显。",
       "features": [
         "默认监听 127.0.0.1:8080，可指定主机与端口",
-        "客户端支持指定目标 IP、端口与 payload",
+        "客户端可指定目标 IP、端口与消息内容",
         "使用 Tokio 异步运行时；通过 Cargo 从源码运行"
       ],
-      "commandLabel": "安装 Rust 与 Cargo 后克隆源码并启动服务器；另开终端运行客户端",
+      "commandLabel": "启动服务器，再连接客户端",
       "operations": [
         {
           "id": "listen",
           "title": "启动本机监听",
           "body": "在源码仓库中打开终端启动服务器，并保持运行。",
           "code": "cargo run -- server",
-          "note": "文档中的默认地址为 127.0.0.1:8080。请在另一个终端运行客户端。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "默认监听 127.0.0.1:8080；保持此终端运行，另开终端连接。"
         },
         {
           "id": "send",
           "title": "发送消息并读取回复",
           "body": "连接已运行的本机监听器，发送指定消息。",
-          "code": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"",
-          "note": "服务器返回带标识的回显响应。本网站不会打开连接，也不会伪造回复。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "code": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"你好，服务器\"",
+          "note": "在第二个终端进入同一源码目录运行；客户端会发送消息并读取服务器响应。"
         },
         {
           "id": "address",
           "title": "选择监听地址",
           "body": "需要非本机连接时，可指定服务器绑定的主机与端口。",
           "code": "cargo run -- server --host 0.0.0.0 --port 9000",
-          "note": "0.0.0.0 接受所有接口的连接。使用前检查防火墙与网络暴露范围，客户端应连接服务器可访问的 IP 与 9000 端口。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "此命令替代默认监听。0.0.0.0 绑定所有 IPv4 接口；检查防火墙后，让客户端连接服务器可访问的 IP 与 9000 端口。"
         }
       ]
     },
@@ -42,46 +42,70 @@
       "name": "Echo",
       "kind": "TCP client and server example",
       "summary": "Send a message. See it return.",
-      "description": "Echo is a small Rust TCP client and server for exploring a complete request-and-response round trip. Start the listener, send a payload from the client, and inspect the echoed reply.",
+      "description": "Follow a TCP round trip across two terminals. Start the async Rust server, send a message from the client, and read an echoed reply marked by the server.",
       "features": [
         "Defaults to 127.0.0.1:8080, with configurable host and port",
         "Client accepts target IP, port, and payload",
         "Tokio async runtime; run from source with Cargo"
       ],
-      "commandLabel": "Install Rust and Cargo, clone the source, and start the server; run the client in another terminal",
+      "commandLabel": "Start the server, then connect a client",
       "operations": [
         {
           "id": "listen",
           "title": "Start a local listener",
           "body": "From the source checkout, start the server in a terminal and keep it running.",
           "code": "cargo run -- server",
-          "note": "The documented default is 127.0.0.1:8080. Use a second terminal for the client. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Listens on 127.0.0.1:8080 by default. Keep this terminal running and connect from a second terminal."
         },
         {
           "id": "send",
           "title": "Send a payload and read the reply",
           "body": "Connect a client to the running local listener and send a chosen message.",
-          "code": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"",
-          "note": "The server returns an identified echo response. No connection is opened by this website and no response is fabricated here. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "code": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"Hello World\"",
+          "note": "Run from the same source checkout in a second terminal. The client sends the payload and reads the server response."
         },
         {
           "id": "address",
           "title": "Choose a different listen address",
           "body": "Bind the server to a chosen host and port when a local-only listener is not sufficient.",
           "code": "cargo run -- server --host 0.0.0.0 --port 9000",
-          "note": "0.0.0.0 accepts connections on all interfaces. Check firewall and network exposure before using it; point clients at the server’s reachable IP and port 9000. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Use instead of the default listener. 0.0.0.0 binds all IPv4 interfaces; check your firewall, then connect clients to the server’s reachable IP on port 9000."
         }
       ]
     },
-    "command": "git clone https://github.com/fzf54122/echo-tcp.git\ncd echo-tcp\ncargo run -- server",
-    "clientCommand": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"",
-    "docs": "https://github.com/fzf54122/echo-tcp/blob/main/README.md",
-    "release": null,
+    "command": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server",
+    "clientCommand": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"Hello World\"",
+    "setupMethods": [
+      {
+        "id": "server",
+        "label": {
+          "zh": "终端一：服务器",
+          "en": "Terminal 1: server"
+        },
+        "code": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server",
+        "hint": {
+          "zh": "需要 Rust 与 Cargo。默认监听 127.0.0.1:8080；保持此终端运行。",
+          "en": "Requires Rust and Cargo. Listens on 127.0.0.1:8080 by default; leave this terminal running."
+        }
+      },
+      {
+        "id": "client",
+        "label": {
+          "zh": "终端二：客户端",
+          "en": "Terminal 2: client"
+        },
+        "code": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"Hello World\"",
+        "hint": {
+          "zh": "在另一个终端进入刚克隆的 echo 目录，确认服务器正在运行后执行。",
+          "en": "In another terminal, enter the existing echo checkout and run this while the server is listening."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/echo/blob/main/README.md",
     "preserve": [
       "server",
       "client",
       "--host",
-      "--ip",
       "--port",
       "--payload"
     ]
